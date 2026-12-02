@@ -1,5 +1,6 @@
 import type { AppProps } from "next/app";
 import { Sofia_Sans } from "next/font/google";
+import { CartProvider } from "@/context/CartContext";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@/styles/globals.css";
 
@@ -11,7 +12,9 @@ const sofiaSans = Sofia_Sans({
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <div className={sofiaSans.className}>
-      <Component {...pageProps} />
+      <CartProvider>
+        <Component {...pageProps} />
+      </CartProvider>
     </div>
   );
 }

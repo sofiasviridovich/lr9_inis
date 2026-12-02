@@ -2,7 +2,9 @@ import { useState } from "react";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
+import QuantitySelector from "@/components/QuantitySelector";
 import Rating from "@/components/Rating";
+import { useCart } from "@/context/CartContext";
 import { formatStock, getProductById, getProducts, type Product } from "@/lib/products";
 
 type ProductPageProps = {
@@ -12,8 +14,8 @@ type ProductPageProps = {
 };
 
 export default function ProductPage({ product, builtAt, builtAtLabel }: ProductPageProps) {
+  const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
-  const formattedQuantity = String(quantity).padStart(2, "0");
   const available = product.stock > 0;
 
   return (
@@ -43,32 +45,18 @@ export default function ProductPage({ product, builtAt, builtAtLabel }: ProductP
             </p>
             <p className="display-6 fw-bold mb-4">{product.price}$</p>
 
-            <div className="input-group product-card__qty mb-4" style={{ maxWidth: 180 }}>
-              <button
-                className="btn btn-outline-secondary"
-                type="button"
-                onClick={() => setQuantity((current) => Math.max(1, current - 1))}
-                disabled={quantity <= 1}
-                aria-label="Уменьшить количество"
-              >
-                −
-              </button>
-              <span className="form-control text-center fw-semibold" aria-live="polite">
-                {formattedQuantity}
-              </span>
-              <button
-                className="btn btn-outline-secondary"
-                type="button"
-                onClick={() => setQuantity((current) => current + 1)}
-                aria-label="Увеличить количество"
-              >
-                +
-              </button>
+            <div className="mb-4">
+              <QuantitySelector value={quantity} onChange={setQuantity} size="md" />
             </div>
 
             <div className="d-grid gap-2 d-sm-flex">
-              <button className="btn btn-outline-primary flex-fill" type="button">
-                Add to Cart
+              <button
+                className="btn btn-outline-primary flex-fill"
+                type="button"
+                onClick={() => addItem(product, quantity)}
+                disabled={!available}
+              >
+                Добавить в корзину
               </button>
               <button className="btn btn-primary flex-fill" type="button" disabled={!available}>
                 Buy Now

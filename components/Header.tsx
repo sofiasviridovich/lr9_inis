@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { useCart } from "@/context/CartContext";
 
 export default function Header() {
+  const { totalCount } = useCart();
   return (
     <header className="border-bottom border-secondary-subtle">
       <div className="container py-3 py-md-4">
@@ -35,7 +37,11 @@ export default function Header() {
                 height={40}
               />
             </button>
-            <button className="btn btn-link text-white p-2" type="button" aria-label="Корзина">
+            <Link
+              href="/cart"
+              className="btn btn-link text-white p-2 position-relative"
+              aria-label="Корзина"
+            >
               <img
                 className="header-icon"
                 src="/images/cart.png"
@@ -43,7 +49,13 @@ export default function Header() {
                 width={40}
                 height={40}
               />
-            </button>
+              {totalCount > 0 && (
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">
+                  {totalCount}
+                  <span className="visually-hidden">товаров в корзине</span>
+                </span>
+              )}
+            </Link>
             <button className="btn btn-link text-white p-2" type="button" aria-label="Профиль">
               <img
                 className="header-icon"
